@@ -1,0 +1,42 @@
+name: Build PC Builder Portable EXE
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "pc-builder/**"
+      - ".github/workflows/pc-builder-portable.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows-portable:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: pc-builder
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: pc-builder/package.json
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build portable Windows EXE
+        run: npm run dist:win
+
+      - name: Upload portable EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: PC-Builder-Windows-Portable
+          path: pc-builder/dist/*.exe
+          if-no-files-found: error
+          retention-days: 30
