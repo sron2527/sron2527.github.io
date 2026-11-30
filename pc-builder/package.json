@@ -18,8 +18,6 @@
     "asar": true,
     "files": [
       "index.html",
-      "style.css",
-      "app.js",
       "main.js",
       "package.json"
     ],
@@ -30,7 +28,9 @@
       "target": [
         {
           "target": "portable",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ]
     }
