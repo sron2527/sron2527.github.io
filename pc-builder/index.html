@@ -1,106 +1,379 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f4f2ff">
-  <title>PC BUILDER — เกมประกอบคอมพิวเตอร์ด้วยมือ</title>
-  <link rel="stylesheet" href="./style.css?v=0.6">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PC Builder 3D</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0;background:#03050b;color:#eaf7ff;font-family:'Orbitron',system-ui,sans-serif;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+#wrap{position:relative;width:min(100vw,calc((100vh - 12px) * 16 / 9));aspect-ratio:16/9;border-radius:14px;overflow:hidden;touch-action:none;background:radial-gradient(ellipse at 50% 35%,#16305a 0%,#0a1228 50%,#03050b 100%);box-shadow:0 0 70px rgba(40,140,255,.28)}
+#wrap>*{position:absolute;inset:0;width:100%;height:100%}
+#wrap::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.55))}
+#wrap>#v,#wrap>#pv{inset:auto;left:12px;bottom:12px;width:14%;height:auto;aspect-ratio:4/3;border-radius:10px;z-index:3;display:none;object-fit:cover;pointer-events:none}
+#wrap>#v{transform:scaleX(-1);border:1px solid rgba(120,220,255,.55);box-shadow:0 0 16px rgba(80,200,255,.35)}
+#fx{pointer-events:none;z-index:7}
+#hud{pointer-events:none;z-index:3;display:none}
+.hb{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px}
+.pill{background:rgba(10,20,44,.55);border:1px solid rgba(120,220,255,.35);border-radius:14px;padding:5px 16px;backdrop-filter:blur(6px)}
+.pill small{display:block;font-size:clamp(8px,1.2vw,11px);letter-spacing:2px;color:#8fb6d6;font-family:system-ui,'Noto Sans Thai',sans-serif}
+.pill b{font-size:clamp(18px,3.4vw,32px);color:#fff;text-shadow:0 0 14px #35c6ff}
+.pill.mid{min-width:22%}.pill.r{text-align:right}.pill.r.low b{color:#ff5470;text-shadow:0 0 14px #ff1744}
+#bar{height:6px;border-radius:4px;background:rgba(255,255,255,.14);margin-top:6px;overflow:hidden}
+#bf{display:block;height:100%;width:0;background:linear-gradient(90deg,#35c6ff,#2ee59d);transition:width .3s}
+#cap{position:absolute;left:3%;top:13%;font-size:clamp(9px,1.3vw,12px);letter-spacing:2px;color:#7fe9ff;font-family:system-ui,'Noto Sans Thai',sans-serif}
+#pops{position:absolute;inset:0}
+.pop{position:absolute;transform:translate(-50%,-50%);font-weight:800;font-size:clamp(16px,3vw,30px);white-space:nowrap;animation:up .9s ease-out forwards;text-shadow:0 0 12px currentColor}
+@keyframes up{to{transform:translate(-50%,-170%);opacity:0}}
+#tip{z-index:6;pointer-events:none;inset:auto;width:auto;height:auto;display:none;transform:translate(-50%,-175%);background:rgba(8,16,34,.8);border:1px solid rgba(120,220,255,.5);border-radius:10px;padding:5px 12px;font-size:clamp(10px,1.5vw,14px);white-space:nowrap;font-family:system-ui,'Noto Sans Thai',sans-serif}
+#fl{z-index:4;pointer-events:none;opacity:0}
+#brand{inset:auto;right:14px;bottom:10px;width:auto;height:auto;z-index:8;pointer-events:none;font-size:clamp(8px,1.1vw,12px);letter-spacing:3px;color:rgba(190,230,255,.6);text-shadow:0 0 8px rgba(53,198,255,.6);user-select:none}
+.ov{z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(3,6,16,.72);backdrop-filter:blur(6px);text-align:center;padding:20px}
+.ov.light{background:transparent;backdrop-filter:none;justify-content:flex-start;padding-top:9%;pointer-events:none}.ov.light *{pointer-events:auto}
+h1{margin:0;font-size:clamp(24px,5.4vw,52px);letter-spacing:4px;background:linear-gradient(90deg,#6ee7ff,#2ee59d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(80,200,255,.5))}
+h2{margin:0;font-size:clamp(10px,1.6vw,14px);letter-spacing:8px;color:#8fb6d6}
+p{margin:0;max-width:640px;line-height:1.7;font-size:clamp(12px,1.9vw,15px);color:#b9cde0;font-family:system-ui,'Noto Sans Thai',sans-serif}
+.steps{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.steps p{background:rgba(20,40,70,.55);border:1px solid rgba(120,220,255,.3);border-radius:10px;padding:8px 14px}
+button{font-family:inherit;font-size:clamp(13px,2vw,17px);padding:12px 24px;border-radius:12px;border:1px solid #6ee7ff;color:#eaf7ff;cursor:pointer;box-shadow:0 0 18px rgba(110,231,255,.4);background:linear-gradient(90deg,rgba(110,231,255,.65) calc(var(--p,0)*100%),transparent calc(var(--p,0)*100%)),linear-gradient(#143a5c,#0a1a2c)}
+button.alt{border-color:#7a8aa0;box-shadow:none}
+#snd{pointer-events:auto;padding:8px 14px;font-size:clamp(10px,1.4vw,13px)}
+#msg{color:#ffd166;min-height:1.4em}
+.big{font-size:clamp(34px,8vw,72px);font-weight:800;color:#ffd166;text-shadow:0 0 20px #ff9d00}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="./"><span class="brand-mark">PC</span><span>BUILDER<small>WEBCAM EDITION · รุ่นทดลอง</small></span></a>
-    <div class="top-status"><span class="live-dot"></span><span id="cameraStatus">กล้องยังไม่เริ่ม</span></div>
-  </header>
+<div id="wrap">
+<video id="v" playsinline muted></video>
+<canvas id="pv" width="320" height="240"></canvas>
+<canvas id="gl"></canvas>
+<div id="hud"><div class="hb"><div class="pill"><small>PC BUILDER 3D · SCORE</small><b id="sc">0</b></div><div class="pill mid"><small id="pl">ติดตั้งแล้ว 0 / 8</small><div id="bar"><i id="bf"></i></div></div><div class="pill r" id="tp"><small>TIME LEFT</small><b id="tm">01:00</b></div><button class="dw alt" id="snd">🔊 เสียงเปิด</button></div><div id="cap">คลังอุปกรณ์ · PINCH TO PICK</div><div id="pops"></div></div>
+<div id="fl"></div>
+<div id="tip"></div>
+<div class="ov" id="ov"></div>
+<canvas id="fx" width="1280" height="720"></canvas>
+<div id="brand">ATECH-BANCHANG</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id),wrap=$('wrap'),vid=$('v'),ov=$('ov'),fx2=$('fx').getContext('2d');
+let camOn=false,hl=null,hands=[],lastVT=-1,muted=false,best=0;
+let state='menu',score=0,timeLeft=60,lastSec=60,placed=0,wrong=0,T=0,shake=0,items=[],slots=[],held=null,hover=null,prevPinch=false,trail=[];
+const cur={x:.5,y:.5,pinch:false,on:false,src:''},ptr={x:.5,y:.5,on:false,down:false};
+try{best=+localStorage.getItem('pcb_best')||0}catch(e){}
 
-  <main>
-    <section class="intro">
-      <div>
-        <p class="eyebrow">INTERACTIVE COMPUTER LAB</p>
-        <h1>ประกอบคอมพิวเตอร์<br><em>ด้วยมือของคุณ</em></h1>
-        <p class="lead">ใช้กล้องเว็บแคม ตรวจจับมือ แล้วหยิบอุปกรณ์ไปวางบนเมนบอร์ดให้ถูกตำแหน่ง</p>
-      </div>
-      <div class="intro-actions">
-        <button id="startCamera" class="primary">เปิดกล้องเพื่อใช้งานมือ</button>
-        <button id="resetGame" class="secondary">เริ่มใหม่</button>
-      </div>
-    </section>
+/* ---------- Audio ---------- */
+let ac=null,nbuf=null;
+function initAudio(){if(ac){ac.resume&&ac.resume();return}try{ac=new(window.AudioContext||window.webkitAudioContext)();nbuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch(e){ac=null}}
+function noise(dur,f0,f1,vol,type='lowpass'){if(!ac||muted)return;const s=ac.createBufferSource();s.buffer=nbuf;const f=ac.createBiquadFilter();f.type=type;const t=ac.currentTime;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);const g=ac.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f);f.connect(g);g.connect(ac.destination);s.start(t);s.stop(t+dur)}
+function tone(f0,f1,dur,vol,type='sine',delay=0){if(!ac||muted)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay;o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+dur)}
+const sfx={
+ pick(){tone(500,900,.08,.18,'triangle')},
+ snap(){noise(.08,6000,1500,.5,'highpass');tone(140,70,.12,.5);tone(880,1320,.25,.2,'triangle',.05);tone(1320,1760,.25,.12,'triangle',.12)},
+ bad(){tone(200,55,.4,.35,'sawtooth');noise(.25,900,100,.4)},
+ tick(){tone(1100,1100,.06,.12,'square')},
+ start(){[392,523,659].forEach((f,i)=>tone(f,f,.15,.2,'triangle',i*.09))},
+ win(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,f,.3,.25,'triangle',i*.12))},
+ lose(){[392,330,262].forEach((f,i)=>tone(f,f*.9,.35,.25,'sawtooth',i*.18))}
+};
 
-    <section class="howto">
-      <div><b>01</b><span>ยกมือให้กล้องเห็น</span></div>
-      <div><b>02</b><span>จีบนิ้วโป้งกับนิ้วชี้เพื่อหยิบ</span></div>
-      <div><b>03</b><span>ขยับมือไปยังช่องที่ถูกต้อง แล้วคลายนิ้ว</span></div>
-    </section>
+/* ---------- Scene ---------- */
+const R=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,alpha:true});
+R.setClearColor(0,0);R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.LinearEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.3;
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x070b1c,16,46);
+const cam=new THREE.PerspectiveCamera(45,16/9,.1,100);
+function resize(){const w=wrap.clientWidth,h=wrap.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+{const pm=new THREE.PMREMGenerator(R),es=new THREE.Scene();es.background=new THREE.Color(0x0a1230);
+ [[0x44ddff,-6,4,2,9],[0xff44cc,6,3,-2,9],[0xffffff,0,8,0,10],[0x6a7dff,0,-6,4,10],[0xffffff,0,0,9,6]].forEach(([c,x,y,z,s])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(s,s*.12,s*.12),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(4)}));m.position.set(x,y,z);es.add(m)});
+ scene.environment=pm.fromScene(es,.02).texture}
+scene.add(new THREE.AmbientLight(0x3a4a77,.7));
+const key=new THREE.DirectionalLight(0xffffff,1.3);key.position.set(3,7,9);scene.add(key);
+const l1=new THREE.PointLight(0x33ccff,1.4,40);l1.position.set(-9,2,6);scene.add(l1);
+const l2=new THREE.PointLight(0x2ee59d,1.2,40);l2.position.set(9,-2,6);scene.add(l2);
+const boomL=new THREE.PointLight(0xffffff,0,16);scene.add(boomL);
+const sp=new Float32Array(900*3);for(let i=0;i<900;i++){sp[i*3]=Math.random()*60-30;sp[i*3+1]=Math.random()*34-17;sp[i*3+2]=-12-Math.random()*26}
+const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+const stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0x9fd8ff,size:.13,transparent:true,opacity:.85,fog:false}));scene.add(stars);
+const bgRings=[0x2ad4ff,0x2ee59d,0x6a7dff].map((c,i)=>{const m=new THREE.Mesh(new THREE.TorusGeometry(6+i*2.4,.035,8,110),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.35,fog:false}));m.position.z=-14-i*3;scene.add(m);return m});
 
-    <section class="game-shell">
-      <div class="game-head">
-        <div><span class="eyebrow">MISSION 01</span><h2>ภารกิจประกอบคอมพิวเตอร์</h2></div>
-        <div class="hud">
-          <div class="timer-card"><small>TIME LEFT</small><strong id="timer">01:00</strong><span>นาที : วินาที</span></div>
-          <div class="progress-wrap"><span id="progressText">ติดตั้งแล้ว 0 / 8</span><div class="progress"><i id="progressBar"></i></div></div>
-          <div class="sound-control"><button id="soundToggle" class="secondary sound-btn" aria-pressed="true">🔊 เสียงเปิด</button></div>
-        </div>
-      </div>
+const M=(c,m=.8,r=.3,e=0,ec=0)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r,emissive:ec,emissiveIntensity:e});
+const box=(w,h,d,mat,x=0,y=0,z=0)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);o.position.set(x,y,z);return o};
+const cyl=(a,b,h,mat,s=20)=>new THREE.Mesh(new THREE.CylinderGeometry(a,b,h,s),mat);
+const lineBox=(w,h,d,col,op)=>new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w,h,d)),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op}));
+function labelMesh(txt,w,h,col){const c=document.createElement('canvas');c.width=512;c.height=Math.round(512*h/w);const x=c.getContext('2d');x.fillStyle=col;x.font='bold '+(c.height*.55|0)+'px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,256,c.height/2);const tx=new THREE.CanvasTexture(c);return new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false,fog:false}))}
 
-      <div class="playfield" id="playfield">
-        <section class="parts-panel">
-          <div class="panel-title"><span>คลังอุปกรณ์</span><small>8 COMPONENTS · PINCH TO PICK</small></div>
-          <div class="parts-list" id="partsList">
-            <button class="part-card" data-part="cpu"><span class="part-art cpu-art"><i></i></span><span><b>CPU</b><small>หน่วยประมวลผล</small></span><span class="grab-hint">หยิบ</span></button>
-            <button class="part-card" data-part="ram"><span class="part-art ram-art"><i></i></span><span><b>RAM</b><small>หน่วยความจำหลัก</small></span><span class="grab-hint">หยิบ</span></button>
-            <button class="part-card" data-part="ssd"><span class="part-art ssd-art"><i></i></span><span><b>M.2 SSD</b><small>ไดรฟ์จัดเก็บข้อมูล</small></span><span class="grab-hint">หยิบ</span></button>
-            <button class="part-card" data-part="gpu"><span class="part-art gpu-art"><i></i></span><span><b>GPU</b><small>การ์ดจอแยก</small></span><span class="grab-hint">หยิบ</span></button>
-            <button class="part-card" data-part="cooler"><span class="part-art cooler-art"><i></i></span><span><b>CPU COOLER</b><small>ชุดระบายความร้อน</small></span><span class="grab-hint">หยิบ</span></button>
-            <button class="part-card" data-part="psu"><span class="part-art psu-art"><i></i></span><span><b>POWER SUPPLY</b><small>ชุดจ่ายไฟ</small></span><span class="grab-hint">หยิบ</span></button>
-            <button class="part-card" data-part="hdd"><span class="part-art hdd-art"><i></i></span><span><b>HDD</b><small>ฮาร์ดดิสก์</small></span><span class="grab-hint">หยิบ</span></button>
-            <button class="part-card" data-part="fan"><span class="part-art fan-art"><i></i></span><span><b>CASE FAN</b><small>พัดลมระบายอากาศ</small></span><span class="grab-hint">หยิบ</span></button>
-          </div>
-          <div class="tip"><span>✦</span> ติดตั้งชิ้นส่วนให้ครบ 8 รายการภายใน 1 นาที</div>
-        </section>
+/* ---------- Data ---------- */
+const TY={cpu:['CPU','หน่วยประมวลผล','CPU SOCKET',0xffd166],ram:['RAM','หน่วยความจำหลัก','RAM',0x2ee59d],ssd:['M.2 SSD','ไดรฟ์จัดเก็บข้อมูล','M.2 SLOT',0x7aa2ff],gpu:['GPU','การ์ดจอแยก','GPU',0x6ee7ff],cooler:['CPU COOLER','ชุดระบายความร้อน','COOLER MOUNT',0x9fe8ff],psu:['POWER SUPPLY','ชุดจ่ายไฟ','PSU BAY',0xff9d4a],hdd:['HDD','ฮาร์ดดิสก์','SATA DRIVE',0xc4b5fd],fan:['CASE FAN','พัดลมระบายอากาศ','FAN HEADER',0xff5cf0]};
+const ORDER=Object.keys(TY),SLOTPOS=[[-4.35,1.7],[-1.45,1.7],[1.45,1.7],[4.35,1.7],[-4.35,-1.7],[-1.45,-1.7],[1.45,-1.7],[4.35,-1.7]];
 
-        <section class="board-panel">
-          <div class="panel-title"><span>CASE INTERIOR</span><small>พื้นที่ประกอบชิ้นส่วนคอมพิวเตอร์</small></div>
-          <div class="motherboard" id="motherboard">
-            <div class="board-label">PC CASE · INSTALLATION AREA</div>
-            <div class="board-chipset">CHIPSET</div>
-            <div class="slot slot-cpu" data-slot="cpu"><span class="slot-art">CPU</span><b>CPU SOCKET</b></div>
-            <div class="slot slot-ram" data-slot="ram"><span class="slot-art">RAM</span><b>DIMM SLOT</b></div>
-            <div class="slot slot-ssd" data-slot="ssd"><span class="slot-art">M.2</span><b>M.2 SLOT</b></div>
-            <div class="slot slot-gpu" data-slot="gpu"><span class="slot-art">GPU</span><b>PCIe x16</b></div>
-            <div class="slot slot-cooler" data-slot="cooler"><span class="slot-art">FAN</span><b>CPU COOLER</b></div>
-            <div class="slot slot-psu" data-slot="psu"><span class="slot-art">PSU</span><b>POWER</b></div>
-            <div class="slot slot-hdd" data-slot="hdd"><span class="slot-art">HDD</span><b>SATA DRIVE</b></div>
-            <div class="slot slot-fan" data-slot="fan"><span class="slot-art">FAN</span><b>CASE FAN</b></div>
-            <div class="board-lines"></div>
-            <div class="board-footer">PC BUILDER TRAINING BOARD <span>REV 1.0</span></div>
-          </div>
-        </section>
+/* ---------- Motherboard ---------- */
+const board=new THREE.Group();board.position.set(2.2,-.35,-.3);board.rotation.x=-.45;scene.add(board);
+{
+ board.add(box(12,7.6,.3,M(0x0c3a38,.4,.5)),lineBox(12,7.6,.3,0x35e6ff,.85));
+ const pts=[];for(let i=0;i<70;i++){let x=(Math.random()-.5)*11,y=(Math.random()-.5)*7;for(let j=0;j<3;j++){const h=Math.random()<.5,l=(Math.random()*2+.5)*(Math.random()<.5?-1:1),nx=h?x+l:x,ny=h?y:y+l;pts.push(x,y,.16,nx,ny,.16);x=nx;y=ny}}
+ const tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));board.add(new THREE.LineSegments(tg,new THREE.LineBasicMaterial({color:0x1fe0c8,transparent:true,opacity:.3})));
+ const gold=M(0xe6b440,1,.25);
+ for(const x of[-5.5,5.5])for(const y of[-3.3,3.3]){const h=cyl(.18,.18,.34,gold,16);h.rotation.x=1.5708;h.position.set(x,y,0);board.add(h)}
+ board.add(box(1.1,1.1,.22,M(0x2a3550,.9,.3),0,0,.26),box(.8,.8,.1,M(0x8e99ad,1,.3),0,0,.4));const cl=labelMesh('CHIPSET',1.4,.3,'#9fe8ff');cl.position.set(0,-.85,.18);board.add(cl);
+ for(let i=0;i<9;i++){if(Math.abs(i-4)<1)continue;const c=cyl(.13,.13,.3,i%2?M(0xcdd5e2,1,.3):M(0x15181f,.4,.5),14);c.rotation.x=1.5708;c.position.set(-5+i*1.25,0,.3);board.add(c)}
+ const hc=document.createElement('canvas');hc.width=hc.height=128;const hx=hc.getContext('2d'),gr=hx.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(60,220,200,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');hx.fillStyle=gr;hx.fillRect(0,0,128,128);
+ const halo=new THREE.Mesh(new THREE.PlaneGeometry(17,12),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(hc),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.55,fog:false}));halo.position.z=-.8;board.add(halo);
+ SLOTPOS.forEach(([x,y],i)=>{
+  const type=ORDER[i],g=new THREE.Group();g.position.set(x,y,.16);
+  const edge=lineBox(2.5,2.7,.08,0x35e6ff,.8),glow=new THREE.Mesh(new THREE.PlaneGeometry(2.5,2.7),new THREE.MeshBasicMaterial({color:0x35e6ff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:0,fog:false}));
+  glow.position.z=.07;const lb=labelMesh(TY[type][2],2.2,.4,'#7fe9ff');lb.position.set(0,1.0,.07);
+  g.add(box(2.5,2.7,.06,M(0x04181c,.5,.6),0,0,.03),edge,glow,lb);board.add(g);
+  slots.push({type,x,y,filled:false,edge,glow,hot:0,err:0,ph:i});
+ });
+ board.updateMatrixWorld(true);
+}
+// tray
+const trayHome=i=>new THREE.Vector3(-8.5+(i%2)*2.4,3.3-(i>>1)*2,.3);
+{
+ const pn=new THREE.Mesh(new THREE.PlaneGeometry(5.4,8.2),new THREE.MeshBasicMaterial({color:0x10305a,transparent:true,opacity:.28,fog:false}));pn.position.set(-7.3,.3,-.3);scene.add(pn);
+ const pe=lineBox(5.4,8.2,.01,0x35e6ff,.6);pe.position.copy(pn.position);scene.add(pe);
+ for(let i=0;i<8;i++){const h=trayHome(i),r=new THREE.Mesh(new THREE.RingGeometry(.86,.94,48),new THREE.MeshBasicMaterial({color:0x35e6ff,transparent:true,opacity:.4,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));r.position.set(h.x,h.y,.05);scene.add(r)}
+}
 
-        <button class="gesture-start" id="gestureStart" type="button"><span class="start-symbol">▶</span><b>เริ่มภารกิจ</b><small id="startDwell">เลื่อนมือมาค้าง 3 วินาที</small><i class="dwell-meter"><i id="dwellFill"></i></i></button>
-        <div class="hand-cursor" id="handCursor"><span>✋</span></div>
-        <div class="camera-box">
-          <video id="webcam" autoplay playsinline muted></video>
-          <canvas id="handCanvas"></canvas>
-          <div class="camera-caption"><span class="live-dot"></span> CAMERA PREVIEW</div>
-        </div>
-      </div>
+/* ---------- Hardware models ---------- */
+function make(t){
+ const g=new THREE.Group(),it={g,t,rgb:[],spin:[],rad:1.2,base:.7,state:'tray',ph:Math.random()*6.28,sc:0,delay:0};
+ const dark=M(0x1b2338,.9,.35),dark2=M(0x2a3550,.9,.3),silver=M(0xcdd5e2,1,.2),gold=M(0xe6b440,1,.25),black=M(0x0a0d13,.5,.5);
+ const rgb=()=>{const m=M(0x111111,.2,.4,1.8,0xff00ff);it.rgb.push(m);return m};
+ const fanG=(r,n)=>{const f=new THREE.Group();for(let i=0;i<n;i++){const p=new THREE.Group(),b=box(r*.36,r*.8,.03,silver,0,r*.48,0);b.rotation.y=.5;p.add(b);p.rotation.z=i/n*6.283;f.add(p)}const h=cyl(r*.2,r*.2,.08,black);h.rotation.x=1.5708;f.add(h);it.spin.push(f);return f};
+ const ring=(r,z,tube=.06)=>{const m=new THREE.Mesh(new THREE.TorusGeometry(r,tube,8,36),rgb());m.position.z=z;return m};
+ if(t=='gpu'){
+  g.add(box(2.6,1.15,.2,dark),box(2.66,1,.12,dark2,0,.03,.15));
+  for(const x of[-.62,.62]){const f=fanG(.46,7);f.position.set(x,0,.24);g.add(f);const r=ring(.5,.22,.05);r.position.x=x;g.add(r)}
+  g.add(box(2.5,.05,.05,rgb(),0,.5,.24),box(1.5,.1,.05,gold,-.3,-.6,0));it.rad=1.5;it.base=.62;
+ }else if(t=='ram'){
+  g.add(box(2.8,.62,.06,M(0x159a55,.3,.5)),box(2.8,.5,.1,dark2,0,.06,.08),box(2.8,.04,.11,silver,0,-.08,.08),box(2.6,.09,.06,rgb(),0,.3,.12),box(2.6,.07,.05,gold,0,-.3,0));
+  for(let i=0;i<4;i++)g.add(box(.5,.2,.03,black,-.95+i*.63,-.02,.14));it.rad=1.5;it.base=.66;
+ }else if(t=='cpu'){
+  g.add(box(1.5,1.5,.06,M(0x1d8a4a,.3,.5)),box(1.4,1.4,.02,gold,0,0,-.04),box(1.15,1.15,.14,silver,0,0,.1),box(.78,.78,.02,M(0x8e99ad,1,.3),0,0,.18));
+  const n=box(.2,.2,.07,gold,-.66,.66,.04);n.rotation.z=.785;g.add(n);it.rad=1.1;it.base=.85;
+ }else if(t=='ssd'){
+  g.add(box(2.2,.85,.06,M(0x0f1b3a,.5,.4)),box(1.3,.62,.03,M(0xdfe8ff,.2,.5),-.25,0,.05),box(.25,.6,.05,gold,1.12,0,0),box(1.3,.04,.04,rgb(),-.25,-.4,.05));
+  for(const x of[.55,.85])g.add(box(.25,.3,.04,black,x,0,.04));it.rad=1.2;it.base=.75;
+ }else if(t=='fan'){
+  g.add(box(1.8,1.8,.18,dark));const f=fanG(.78,9);f.position.z=.12;g.add(f,ring(.86,.12,.08));it.rad=1.1;it.base=.85;
+ }else if(t=='cooler'){
+  const b=cyl(.62,.62,.2,silver,32);b.rotation.x=1.5708;g.add(b);
+  for(let i=0;i<16;i++){const a=i/16*6.283,f=box(.07,.5,.42,M(0xb9c3d3,1,.25),Math.cos(a)*.8,Math.sin(a)*.8,.16);f.rotation.z=a-1.5708;g.add(f)}
+  const f=fanG(.55,7);f.position.z=.4;g.add(f,ring(.62,.38,.05));it.rad=1.3;it.base=.8;
+ }else if(t=='psu'){
+  g.add(box(2.4,1.9,.9,dark),box(2.3,1.8,.04,M(0x0d121c,.8,.4),0,0,.46));const f=fanG(.62,9);f.position.set(-.3,0,.5);g.add(f,ring(.72,.48,.05));
+  const r=ring(.72,.48,.05);r.position.x=-.3;g.add(r);g.add(box(.5,.14,.04,rgb(),.8,-.7,.5),box(.3,.3,.06,M(0xcc2233,.3,.5),.85,.6,.5));it.rad=1.5;it.base=.72;
+ }else if(t=='hdd'){
+  g.add(box(2,2.4,.4,M(0xb8c0cc,1,.3)),box(1.4,.9,.02,black,0,-.7,.21));const pl=cyl(.62,.62,.04,M(0x22293a,.9,.2),36);pl.rotation.x=1.5708;pl.position.set(0,.45,.22);g.add(pl);
+  const hub=cyl(.14,.14,.06,gold,16);hub.rotation.x=1.5708;hub.position.set(0,.45,.25);g.add(hub,box(.9,.06,.03,silver,.35,.8,.26),box(1.2,.05,.03,rgb(),0,-1.1,.22),box(.8,.18,.05,gold,0,-1.2,0));it.rad=1.4;it.base=.78;
+ }
+ return it;
+}
+function clearItems(){items.forEach(it=>it.g.parent&&it.g.parent.remove(it.g));items=[]}
+function buildItems(){
+ const o=ORDER.slice();for(let i=o.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}
+ o.forEach((t,i)=>{const it=make(t);it.home=trayHome(i);it.g.position.copy(it.home);it.g.scale.setScalar(.001);it.delay=i*.07;scene.add(it.g);items.push(it)});
+}
 
-      <div class="game-footer">
-        <div class="gesture-state" id="gestureState"><span class="gesture-icon">✋</span><span>เปิดกล้องก่อน แล้วเลื่อนมือไปค้างบนปุ่มเริ่มเกม 3 วินาที</span></div>
-        <div class="score">คะแนน <b id="score">0</b></div>
-      </div>
-      <div class="feedback" id="feedback" role="status">เปิดกล้อง จากนั้นใช้มือค้างบนปุ่มเริ่มภารกิจ 3 วินาที</div>
-      <section class="result-panel" id="resultPanel" hidden>
-        <div class="result-icon" id="resultIcon">🏆</div>
-        <h3 id="resultTitle">ภารกิจสำเร็จ!</h3>
-        <p id="resultDetail">คุณติดตั้งอุปกรณ์ได้ครบ</p>
-        <div class="result-score"><small>คะแนนรวม</small><strong id="finalScore">0</strong></div>
-        <button id="playAgain" class="primary">เล่นอีกครั้ง</button>
-      </section>
-    </section>
-    <p class="privacy">🔒 ภาพจากเว็บแคมใช้ประมวลผลบนอุปกรณ์ของคุณ ไม่บันทึกหรืออัปโหลดวิดีโอ</p>
-  </main>
+/* ---------- Projection helpers ---------- */
+const v1=new THREE.Vector3(),v2=new THREE.Vector3(),ray=new THREE.Vector3();
+function scr(it){v1.copy(it.g.position).project(cam);v2.copy(it.g.position);v2.x+=it.rad*it.base*.9;v2.project(cam);return{x:v1.x*.5+.5,y:-v1.y*.5+.5,r:Math.abs((v2.x-v1.x)*.5)}}
+function scrSlot(sl){const a=new THREE.Vector3(sl.x,sl.y,.2),b=new THREE.Vector3(sl.x+1.3,sl.y,.2);board.localToWorld(a);board.localToWorld(b);a.project(cam);b.project(cam);return{x:a.x*.5+.5,y:-a.y*.5+.5,r:Math.abs((b.x-a.x)*.5)}}
+function worldAt(nx,ny,z){ray.set(nx*2-1,-(ny*2-1),.5).unproject(cam).sub(cam.position).normalize();return new THREE.Vector3().copy(cam.position).addScaledVector(ray,(z-cam.position.z)/ray.z)}
+function cursorWorld(z){return worldAt(cur.x,cur.y,z)}
+const dist16=(ax,ay,bx,by)=>Math.hypot((ax-bx)*16,(ay-by)*9);
 
-  <script type="module" src="./app.js?v=0.4"></script>
+/* ---------- Effects ---------- */
+const sparkG=new THREE.IcosahedronGeometry(.07,0),sparkM=[new THREE.MeshBasicMaterial({color:0xffe08a}),new THREE.MeshBasicMaterial({color:0xaef3ff})],efx=[];
+function addFx(m,v,life,grav){m.userData.s=m.scale.clone();scene.add(m);efx.push({m,v,life,max:life,grav})}
+function burst(p,c){
+ for(let i=0;i<40;i++){const m=new THREE.Mesh(sparkG,sparkM[i&1]);m.position.copy(p);addFx(m,new THREE.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize().multiplyScalar(2+Math.random()*6),.5+Math.random()*.5,3)}
+ const rm=new THREE.Mesh(new THREE.RingGeometry(.3,.44,48),new THREE.MeshBasicMaterial({color:c,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));rm.position.copy(p);rm.userData.ring=1;addFx(rm,new THREE.Vector3(),.55,0);
+ boomL.position.set(p.x,p.y,p.z+1.5);boomL.color.set(c);boomL.intensity=9;
+}
+function pop(x,y,txt,color){const e=document.createElement('div');e.className='pop';e.style.left=x*100+'%';e.style.top=y*100+'%';e.style.color=color;e.textContent=txt;$('pops').appendChild(e);setTimeout(()=>e.remove(),900)}
+function flash(col,a){const f=$('fl');f.style.transition='none';f.style.background=col;f.style.opacity=a;setTimeout(()=>{f.style.transition='opacity .3s';f.style.opacity=0},16)}
+
+/* ---------- Hand tracking ---------- */
+const CONN=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+/* ---------- 3D hand rig (soft clay emoji hand) ---------- */
+let activeHand=null;
+const upV=new THREE.Vector3(0,1,0),PALM=[[0,5,9],[0,9,13],[0,13,17],[0,1,5]],THICK=new Set([0,1,5,9,13,17]);
+const RJ=[.2,.16,.14,.125,.12,.125,.105,.1,.098,.13,.108,.102,.1,.122,.1,.095,.093,.108,.09,.085,.083];
+const SK={color:0xe9bd9d,roughness:.75,metalness:0,envMapIntensity:.2,emissive:0x8c6249,emissiveIntensity:.38};
+const skinM=new THREE.MeshStandardMaterial(SK),blushM=new THREE.MeshStandardMaterial({...SK,color:0xf0a596,emissive:0x93594f}),palmM=new THREE.MeshStandardMaterial({...SK,side:THREE.DoubleSide});
+const jointG=new THREE.SphereGeometry(1,20,14),boneG=new THREE.CylinderGeometry(1,1,1,16),cuffG=new THREE.CylinderGeometry(1,1.08,1,28);
+function makeRig(){
+ const g=new THREE.Group(),j=[],b=[];
+ for(let i=0;i<21;i++){const m=new THREE.Mesh(jointG,skinM);g.add(m);j.push(m)}
+ for(let i=0;i<CONN.length;i++){const m=new THREE.Mesh(boneG,skinM);g.add(m);b.push(m)}
+ const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(PALM.length*9),3));
+ const palm=new THREE.Mesh(pg,palmM);palm.frustumCulled=false;g.add(palm);
+ const pad=new THREE.Mesh(jointG,skinM),cuff=new THREE.Mesh(cuffG,skinM);g.add(pad,cuff);
+ g.visible=false;scene.add(g);return{g,j,b,pg,pad,cuff,k:1.8};
+}
+const rigs=[makeRig(),makeRig()],P3=Array.from({length:21},()=>new THREE.Vector3()),dv=new THREE.Vector3(),wv=new THREE.Vector3();
+function updateRigs(){
+ rigs.forEach((rg,hi)=>{
+  const h=hands[hi];if(!h){rg.g.visible=false;return}
+  rg.g.visible=true;
+  const L=h.lm,mxp=(L[4].x+L[8].x)/2,myp=(L[4].y+L[8].y)/2,act=h===activeHand,A=worldAt(act?cur.x:h.cx,act?cur.y:h.cy,2.4),pk=h.pinch;
+  const dd=Math.max(.12,Math.hypot((L[0].x-L[9].x)*4,(L[0].y-L[9].y)*3));
+  rg.k+=(Math.min(3.0,Math.max(1.1,.62/dd))-rg.k)*.2;const k=rg.k,rr=k/1.4,rc=rr*1.45;
+  for(let i=0;i<21;i++)P3[i].set(A.x+(L[i].x-mxp)*4*k,A.y-(L[i].y-myp)*3*k,A.z-(L[i].z||0)*3*k);
+  for(const [m,fs] of [[5,[6,7,8]],[9,[10,11,12]],[13,[14,15,16]],[17,[18,19,20]],[1,[2,3,4]]]){const sc=m==1?.85:.78;fs.forEach(i=>P3[i].sub(P3[m]).multiplyScalar(sc).add(P3[m]))}
+  wv.copy(P3[4]).add(P3[8]).multiplyScalar(.5).sub(A);for(let i=0;i<21;i++)P3[i].sub(wv);
+  for(let i=0;i<21;i++){const m=rg.j[i];m.position.copy(P3[i]);m.scale.setScalar(RJ[i]*rc);m.material=(pk&&(i==4||i==8))?blushM:skinM}
+  CONN.forEach(([a,c],i)=>{const m=rg.b[i];dv.subVectors(P3[c],P3[a]);const l=dv.length()||.001,r=(THICK.has(a)&&THICK.has(c)?.13:(RJ[a]+RJ[c])/2*.97)*rc;m.position.copy(P3[a]).addScaledVector(dv,.5);m.scale.set(r,l,r);m.quaternion.setFromUnitVectors(upV,dv.normalize())});
+  const pa=rg.pg.attributes.position.array;PALM.forEach((tr,t)=>tr.forEach((id,q)=>{pa[t*9+q*3]=P3[id].x;pa[t*9+q*3+1]=P3[id].y;pa[t*9+q*3+2]=P3[id].z}));rg.pg.attributes.position.needsUpdate=true;rg.pg.computeVertexNormals();
+  rg.pad.position.set(0,0,0);[0,5,9,13,17].forEach(id=>rg.pad.position.add(P3[id]));rg.pad.position.multiplyScalar(.2);rg.pad.scale.set(.4*rr,.38*rr,.24*rr);
+  wv.subVectors(P3[0],P3[9]).normalize();rg.cuff.position.copy(P3[0]).addScaledVector(wv,.16*rr);rg.cuff.quaternion.setFromUnitVectors(upV,wv);rg.cuff.scale.set(.2*rr,.34*rr,.2*rr);
+ });
+}
+function readHands(){
+ if(!camOn||!hl||vid.readyState<2||vid.currentTime===lastVT)return;lastVT=vid.currentTime;
+ let r;try{r=hl.detectForVideo(vid,performance.now())}catch(e){return}
+ hands=(r.landmarks||[]).map((lm,i)=>{
+  const L=lm.map(q=>({x:1-q.x,y:q.y,z:q.z})),d=(a,b)=>Math.hypot((L[a].x-L[b].x)*4,(L[a].y-L[b].y)*3),ratio=d(4,8)/Math.max(.01,d(0,9)),was=hands[i]&&hands[i].pinch,mxp=(L[4].x+L[8].x)/2,myp=(L[4].y+L[8].y)/2;
+  return{lm:L,pinch:was?ratio<.5:ratio<.32,cx:Math.min(1,Math.max(0,(mxp-.12)/.76)),cy:Math.min(1,Math.max(0,(myp-.08)/.72))};
+ });
+}
+wrap.addEventListener('pointermove',e=>{const b=wrap.getBoundingClientRect();ptr.x=(e.clientX-b.left)/b.width;ptr.y=(e.clientY-b.top)/b.height;ptr.on=true});
+wrap.addEventListener('pointerdown',e=>{const b=wrap.getBoundingClientRect();ptr.x=(e.clientX-b.left)/b.width;ptr.y=(e.clientY-b.top)/b.height;ptr.on=true;ptr.down=true});
+addEventListener('pointerup',()=>ptr.down=false);
+wrap.addEventListener('pointerleave',()=>{ptr.on=false;ptr.down=false});
+function updateCursor(){
+ let tx=null,ty=0,pin=false;const was=cur.on;activeHand=null;
+ if(hands.length){const h=hands.find(h=>h.pinch)||hands[0];tx=h.cx;ty=h.cy;pin=h.pinch;cur.src='hand';activeHand=h}
+ else if(ptr.on){tx=ptr.x;ty=ptr.y;pin=ptr.down;cur.src='mouse'}
+ if(tx===null){cur.on=false;cur.pinch=false;return}
+ cur.on=true;if(!was){cur.x=tx;cur.y=ty}else{const k=cur.src=='hand'?.5:1;cur.x+=(tx-cur.x)*k;cur.y+=(ty-cur.y)*k}
+ cur.pinch=pin;
+}
+let dwEl=null,dwT=0;const DW=1.8;
+function dwell(dt){
+ let hit=null;
+ if(cur.on&&cur.src=='hand'&&!held){const b=wrap.getBoundingClientRect(),px=b.left+cur.x*b.width,py=b.top+cur.y*b.height;
+  document.querySelectorAll('.dw').forEach(e=>{if(e.offsetParent===null)return;const r=e.getBoundingClientRect();if(px>=r.left&&px<=r.right&&py>=r.top&&py<=r.bottom)hit=e})}
+ if(hit!==dwEl){if(dwEl)dwEl.style.setProperty('--p',0);dwEl=hit;dwT=0}
+ if(dwEl){dwT+=dt;dwEl.style.setProperty('--p',Math.min(1,dwT/DW));if(dwT>=DW){const e=dwEl;e.style.setProperty('--p',0);dwEl=null;dwT=-1;e.click()}}
+}
+
+/* ---------- Game logic ---------- */
+function pickUp(it){held=it;it.state='held';sfx.pick()}
+function drop(){
+ const it=held;held=null;
+ let tgt=null,bd=1e9;for(const sl of slots){const s=scrSlot(sl),d=dist16(s.x,s.y,cur.x,cur.y);if(d<s.r*16&&d<bd){bd=d;tgt=sl}}
+ if(tgt&&tgt.type==it.t&&!tgt.filled){
+  tgt.filled=true;it.state='placed';it.slot=tgt;board.attach(it.g);it.target=new THREE.Vector3(tgt.x,tgt.y,.45);
+  placed++;score+=100;sfx.snap();const w=new THREE.Vector3(tgt.x,tgt.y,.5);board.localToWorld(w);burst(w,TY[it.t][3]);
+  const s=scrSlot(tgt);pop(s.x,s.y,'+100','#2ee59d');shake=.15;if(placed==8)finish(true);
+ }else if(tgt){wrong++;score=Math.max(0,score-25);tgt.err=.6;it.state='return';sfx.bad();flash('#ff1e3c',.25);shake=.3;const s=scrSlot(tgt);pop(s.x,s.y,'ผิดช่อง -25','#ff5470')}
+ else it.state='return';
+}
+function update(dt){
+ T+=dt;stars.rotation.y=T*.01;bgRings.forEach((r,i)=>{r.rotation.z+=dt*(.1+i*.06);r.rotation.x=Math.sin(T*.2+i)*.35});
+ shake=Math.max(0,shake-dt*1.4);
+ cam.position.set(Math.sin(T*.3)*.35+(Math.random()-.5)*shake,2.2+Math.cos(T*.25)*.15+(Math.random()-.5)*shake,14);cam.lookAt(0,-.4,0);cam.updateMatrixWorld();
+ boomL.intensity=Math.max(0,boomL.intensity-dt*28);
+ for(let i=efx.length-1;i>=0;i--){const f=efx[i];f.life-=dt;const m=f.m;
+  if(f.life<=0){scene.remove(m);if(m.userData.ring){m.geometry.dispose();m.material.dispose()}efx.splice(i,1);continue}
+  m.position.addScaledVector(f.v,dt);f.v.y-=f.grav*dt;
+  if(m.userData.ring){m.scale.setScalar(1+(1-f.life/f.max)*12);m.material.opacity=f.life/f.max}else m.scale.copy(m.userData.s).multiplyScalar(Math.min(1,f.life/f.max*1.8))}
+ updateCursor();dwell(dt);
+ const play=state=='playing';
+ if(play){
+  timeLeft-=dt;const sec=Math.ceil(timeLeft);if(sec!=lastSec){lastSec=sec;if(sec<=5&&sec>0)sfx.tick()}
+  if(timeLeft<=0){timeLeft=0;finish(false)}
+  const m=Math.max(0,Math.ceil(timeLeft));$('tm').textContent=String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');$('tp').classList.toggle('low',timeLeft<=10);
+  $('sc').textContent=score;$('pl').textContent='ติดตั้งแล้ว '+placed+' / 8';$('bf').style.width=placed/8*100+'%';
+ }
+ // hover / pick / drop
+ hover=null;
+ if(play&&cur.on&&!held){let bd=1e9;for(const it of items){if(it.state!='tray'||it.sc<it.base*.6)continue;const s=scr(it),d=dist16(s.x,s.y,cur.x,cur.y);if(d<s.r*16*1.25&&d<bd){bd=d;hover=it}}}
+ if(play){
+  if(hover&&cur.pinch&&!prevPinch)pickUp(hover);
+  if(held&&(!cur.pinch||!cur.on)){if(cur.on)drop();else{held.state='return';held=null}}
+ }else if(held){held.state='return';held=null}
+ prevPinch=cur.pinch;
+ for(const sl of slots){let hot=0;if(held){const s=scrSlot(sl);hot=dist16(s.x,s.y,cur.x,cur.y)<s.r*16?1:0}
+  sl.hot+=(hot-sl.hot)*Math.min(1,dt*14);sl.glow.material.opacity=sl.hot*.5;
+  if(sl.err>0)sl.err-=dt;sl.edge.material.color.set(sl.err>0?0xff3355:sl.filled?0x2ee59d:0x35e6ff);sl.edge.material.opacity=sl.filled?1:.6+.25*Math.sin(T*2+sl.ph)}
+ for(const it of items){
+  const g=it.g,k=1-Math.exp(-14*dt);let ts=it.base;if(it.delay>0){it.delay-=dt;ts=0}
+  if(it.state=='tray'){g.position.set(it.home.x,it.home.y+Math.sin(T*1.5+it.ph)*.08,it.home.z);g.rotation.set(Math.sin(T*.8+it.ph)*.12,Math.sin(T*.9+it.ph)*.45,0);if(hover===it)ts*=1.14}
+  else if(it.state=='held'){g.position.lerp(cursorWorld(1.8),1-Math.exp(-20*dt));g.rotation.x+=(.15-g.rotation.x)*k;g.rotation.y+=(0-g.rotation.y)*k;g.rotation.z+=(0-g.rotation.z)*k;ts*=1.3}
+  else if(it.state=='return'){g.position.lerp(it.home,k);g.rotation.x+=(0-g.rotation.x)*k;g.rotation.y+=(0-g.rotation.y)*k;g.rotation.z+=(0-g.rotation.z)*k;if(g.position.distanceTo(it.home)<.1)it.state='tray'}
+  else{g.position.lerp(it.target,k);g.rotation.x+=(0-g.rotation.x)*k;g.rotation.y+=(0-g.rotation.y)*k;g.rotation.z+=(0-g.rotation.z)*k;ts*=.95}
+  it.sc+=(ts-it.sc)*k;g.scale.setScalar(Math.max(.0001,it.sc));
+  it.spin.forEach(s=>s.rotation.z+=dt*(it.state=='placed'?9:4));it.rgb.forEach(m=>m.emissive.setHSL((T*.12+it.ph)%1,1,.5));
+ }
+ const tip=$('tip'),sh=held||hover;
+ if(sh&&cur.on){tip.style.display='block';tip.style.left=cur.x*100+'%';tip.style.top=cur.y*100+'%';tip.textContent=TY[sh.t][0]+' · '+TY[sh.t][1]}else tip.style.display='none';
+}
+function drawFx(){
+ fx2.clearRect(0,0,1280,720);const now=performance.now();
+ if(cur.on&&cur.src!='hand')trail.push({x:cur.x,y:cur.y,t:now,p:cur.pinch});trail=trail.filter(p=>now-p.t<240);fx2.lineCap='round';
+ for(let i=1;i<trail.length;i++){const a=1-(now-trail[i].t)/240;fx2.strokeStyle=trail[i].p?'rgba(255,140,245,'+a+')':'rgba(170,245,255,'+a+')';fx2.lineWidth=2+a*9;fx2.beginPath();fx2.moveTo(trail[i-1].x*1280,trail[i-1].y*720);fx2.lineTo(trail[i].x*1280,trail[i].y*720);fx2.stroke()}
+ if(hover&&!held){const s=scr(hover);fx2.strokeStyle='rgba(120,240,255,.9)';fx2.lineWidth=3;fx2.setLineDash([10,8]);fx2.beginPath();fx2.arc(s.x*1280,s.y*720,s.r*1280*1.2,0,7);fx2.stroke();fx2.setLineDash([])}
+ if(cur.on){const x=cur.x*1280,y=cur.y*720,r=cur.src=='hand'?(cur.pinch?7:11):(cur.pinch?12:24),g=fx2.createRadialGradient(x,y,0,x,y,48);g.addColorStop(0,cur.pinch?'rgba(255,120,240,.75)':'rgba(110,235,255,.6)');g.addColorStop(1,'rgba(0,0,0,0)');if(cur.src!='hand'){fx2.fillStyle=g;fx2.beginPath();fx2.arc(x,y,48,0,7);fx2.fill()}
+  fx2.strokeStyle='#fff';fx2.lineWidth=3;fx2.beginPath();fx2.arc(x,y,r,0,7);fx2.stroke();if(cur.pinch){fx2.fillStyle='#fff';fx2.beginPath();fx2.arc(x,y,5,0,7);fx2.fill()}}
+ const pc=$('pv').getContext('2d');pc.clearRect(0,0,320,240);pc.lineWidth=2;
+ for(const h of hands){const L=h.lm;pc.strokeStyle=h.pinch?'rgba(255,120,240,.95)':'rgba(110,240,255,.9)';pc.beginPath();CONN.forEach(([u,v])=>{pc.moveTo(L[u].x*320,L[u].y*240);pc.lineTo(L[v].x*320,L[v].y*240)});pc.stroke();pc.fillStyle='#fff';[4,8].forEach(i=>{pc.beginPath();pc.arc(L[i].x*320,L[i].y*240,5,0,7);pc.fill()})}
+}
+
+/* ---------- Flow ---------- */
+function showOv(h,light){ov.className='ov'+(light?' light':'');ov.innerHTML=h;ov.style.display='flex';$('hud').style.display='none'}
+function menu(){
+ state='menu';
+ showOv('<h2>3D EDITION</h2><h1>PC BUILDER</h1><p>ประกอบคอมพิวเตอร์ด้วยมือของคุณ หยิบอุปกรณ์ไปวางบนเมนบอร์ดให้ถูกช่อง ภายใน 1 นาที</p><div class="steps"><p>01 · ยกมือให้กล้องเห็น</p><p>02 · จีบนิ้วโป้งกับนิ้วชี้เพื่อหยิบ</p><p>03 · ขยับไปที่ช่องที่ถูกต้อง แล้วคลายนิ้ว</p></div><button id="b1">📷 เปิดกล้อง (ใช้มือ)</button><button class="alt" id="b2">🖱️ เล่นด้วยเมาส์ / ทัช</button><p id="msg"></p>');
+ $('b1').onclick=openCam;$('b2').onclick=()=>{initAudio();startGame()};
+}
+async function openCam(){
+ initAudio();const m=$('msg');
+ if(!camOn){
+  try{const s=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:'user'},audio:false});vid.srcObject=s;await vid.play();camOn=true;vid.style.display=$('pv').style.display='block'}
+  catch(e){const n=e&&e.name;m.textContent=(n=='NotAllowedError'||n=='SecurityError'?'กล้องถูกบล็อก: เปิดไฟล์นอก claude.ai แล้วกดอนุญาตกล้อง':n=='NotFoundError'?'ไม่พบกล้องในอุปกรณ์นี้':n=='NotReadableError'?'กล้องถูกใช้งานโดยแอปอื่นอยู่':'เปิดกล้องไม่ได้ ('+n+')')+' — เล่นด้วยเมาส์แทนได้';return}
+ }
+ if(!hl&&window.loadHands){m.textContent='กำลังโหลดโมเดลตรวจจับมือ… (ครั้งแรกอาจใช้เวลาสักครู่)';
+  try{hl=await window.loadHands()}catch(e){m.textContent='โหลดโมเดลมือไม่ได้ (ต้องต่ออินเทอร์เน็ต) — เล่นด้วยเมาส์แทนได้';return}}
+ state='ready';
+ showOv('<h1 style="font-size:clamp(20px,4vw,36px)">พร้อมแล้ว!</h1><p>ยกมือขึ้น เลื่อนวงแสงมาที่ปุ่มด้านล่างค้างไว้ราว 2 วินาที เพื่อเริ่มภารกิจ</p><button class="dw" id="go">▶ เริ่มภารกิจ</button>',true);
+ $('go').onclick=startGame;
+}
+function startGame(){
+ initAudio();clearItems();buildItems();placed=0;wrong=0;score=0;timeLeft=60;lastSec=60;held=null;
+ slots.forEach(s=>{s.filled=false;s.err=0});
+ ov.style.display='none';$('hud').style.display='block';state='playing';sfx.start();
+}
+function finish(win){
+ state='over';
+ let bonus=0;if(win){bonus=Math.ceil(timeLeft)*5;score+=bonus;sfx.win();flash('#2ee59d',.3)}else sfx.lose();
+ const nw=score>best;if(nw){best=score;try{localStorage.setItem('pcb_best',best)}catch(e){}}
+ setTimeout(()=>{
+  showOv('<h1 style="font-size:clamp(22px,4.6vw,44px)">'+(win?'ภารกิจสำเร็จ!':'หมดเวลา!')+'</h1><div class="big">'+score+'</div><p>ติดตั้งแล้ว '+placed+' / 8 · ผิดช่อง '+wrong+' ครั้ง'+(win?' · โบนัสเวลา +'+bonus:'')+'</p><p>'+(nw?'🏆 สถิติใหม่!':'สถิติสูงสุด: '+best)+'</p><button class="dw" id="b3">เล่นอีกครั้ง</button><button class="alt dw" id="b4">เมนู</button>');
+  $('b3').onclick=startGame;$('b4').onclick=menu;
+ },win?900:300);
+}
+$('snd').onclick=()=>{muted=!muted;$('snd').textContent=muted?'🔇 เสียงปิด':'🔊 เสียงเปิด'};
+
+buildItems();menu();
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;readHands();update(dt);updateRigs();drawFx();R.render(scene,cam);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script>
+<script type="module">
+const V="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+window.loadHands=async()=>{
+ let mod;try{mod=await import(V)}catch(e){mod=await import(V+"/+esm")}
+ const fs=await mod.FilesetResolver.forVisionTasks(V+"/wasm");
+ const mk=d=>mod.HandLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",delegate:d},runningMode:"VIDEO",numHands:2,minHandDetectionConfidence:.5,minHandPresenceConfidence:.5,minTrackingConfidence:.5});
+ try{return await mk("GPU")}catch(e){return await mk("CPU")}
+};
+</script>
 </body>
 </html>
