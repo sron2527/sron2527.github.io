@@ -1,0 +1,38 @@
+{
+  "name": "pc-builder-windows-portable",
+  "version": "1.0.0",
+  "description": "PC Builder webcam learning game - Windows portable edition",
+  "main": "main.js",
+  "author": "A-TECH BANCHANG",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dist:win": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "th.atechbanchang.pc-builder",
+    "productName": "PC Builder",
+    "asar": true,
+    "files": [
+      "index.html",
+      "style.css",
+      "app.js",
+      "main.js",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    }
+  }
+}
