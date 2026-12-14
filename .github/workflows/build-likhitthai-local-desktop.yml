@@ -1,0 +1,38 @@
+name: Build LikhitThai Studio Local Windows App
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/likhitthai-local-desktop
+    paths:
+      - "likhitthai-client/**"
+      - ".github/workflows/build-likhitthai-client.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        working-directory: likhitthai-client/desktop
+        run: npm install
+      - name: Build Windows installer and portable app
+        working-directory: likhitthai-client/desktop
+        run: npm run dist
+      - name: Upload Windows builds
+        uses: actions/upload-artifact@v4
+        with:
+          name: LikhitThai-Studio-Local-Windows-1.1.0
+          path: |
+            likhitthai-client/desktop/dist/*.exe
+          if-no-files-found: error
+          retention-days: 30
