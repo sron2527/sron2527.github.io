@@ -49,3 +49,19 @@ V1 เป็น frontend prototype ที่เชื่อมข้อมูล
 - 3Dmol.js: https://3dmol.org/
 - RDKit: https://www.rdkit.org/
 - DeepChem: https://deepchem.io/
+
+
+## V1.1 — Pathogen Intelligence Atlas
+
+The web prototype now includes a public-reference pathogen catalog covering selected viruses, bacteria, parasites, and fungi, with dengue as the first detailed research target.
+
+Dengue module includes:
+- Clinical/public-health overview and the four DENV serotypes.
+- Genome/protein overview (three structural and seven non-structural proteins).
+- Interactive 3D protein structure loading from RCSB PDB: 2FOM (DENV-2 NS2B/NS3 protease) and 6KR3 (DENV-2 NS5).
+- Research landscape and evidence limitations for antiviral discovery.
+- Curated public-health reference links for additional pathogen categories.
+
+Safety and evidence boundary: this is a literature/data-review and molecular-visualization workspace. It does not provide pathogen culture, propagation, virulence enhancement, or transmission optimization workflows. Computational observations are not evidence of antiviral efficacy or clinical benefit. WHO currently states that there is no specific antiviral treatment for dengue; care is supportive and must follow clinical guidance.
+
+References: WHO Dengue Fact Sheet (https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue); RCSB PDB 2FOM (https://www.rcsb.org/structure/2FOM); RCSB PDB 6KR3 (https://www.rcsb.org/structure/6KR3); review of dengue antiviral research (https://pmc.ncbi.nlm.nih.gov/articles/PMC8544673/).
